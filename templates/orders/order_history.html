@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - Flipkart Clone{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h4 class="mb-3">My Orders</h4>
+
+    {% if orders %}
+        <div class="row">
+            <div class="col-12">
+                {% for order in orders %}
+                    <div class="checkout-form mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <strong>Order #{{ order.order_number }}</strong>
+                                <span class="text-muted ms-2">| Placed on {{ order.created_at|date:"d M Y" }}</span>
+                            </div>
+                            <span class="badge {% if order.order_status == 'delivered' %}bg-success{% elif order.order_status == 'cancelled' %}bg-danger{% else %}bg-warning{% endif %}">
+                                {{ order.get_order_status_display }}
+                            </span>
+                        </div>
+
+                        {% for item in order.items.all %}
+                            <div class="row align-items-center mb-2">
+                                <div class="col-2">
+                                    <img src="{{ item.product.image.url }}" class="img-fluid" alt="{{ item.product_name }}" style="max-height: 60px;">
+                                </div>
+                                <div class="col-6">
+                                    <h6 class="mb-0">{{ item.product_name }}</h6>
+                                    <small class="text-muted">Quantity: {{ item.quantity }}</small>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <span>₹{{ item.get_total_price|floatformat:0 }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                        <hr>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Total: ₹{{ order.total_amount|floatformat:0 }}</strong>
+                                <span class="text-muted ms-2">| Payment: {{ order.get_payment_method_display }}</span>
+                            </div>
+                            <div>
+                                {% if order.order_status == 'delivered' %}
+                                    <button class="btn btn-outline-primary btn-sm">Rate Product</button>
+                                {% elif order.order_status == 'pending' %}
+                                    <button class="btn btn-outline-danger btn-sm">Cancel Order</button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="checkout-form text-center py-5">
+            <i class="fas fa-box-open fa-4x text-muted mb-3"></i>
+            <h5>No orders yet!</h5>
+            <p class="text-muted">Looks like you haven't placed any orders yet.</p>
+            <a href="{% url 'products:product_list' %}" class="btn btn-primary">Start Shopping</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

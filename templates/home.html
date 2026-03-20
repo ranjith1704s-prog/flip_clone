@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load product_extras %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Categories Section -->
+    {% if categories %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3">Shop by Category</h5>
+                <div class="row g-2">
+                    {% for category in categories %}
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <a href="{% url 'products:category_products' category.slug %}" class="text-decoration-none">
+                                <div class="card text-center category-card h-100">
+                                    {% if category.image %}
+                                        <img src="{{ category.image.url }}" class="card-img-top p-3" alt="{{ category.name }}" style="height: 175px; object-fit: contain;">
+                                    {% else %}
+                                        <div class="p-4">
+                                            <i class="fas fa-tag fa-3x text-primary"></i>
+                                        </div>
+                                    {% endif %}
+                                    <div class="card-body p-2">
+                                        <h6 class="card-title text-dark">{{ category.name }}</h6>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Featured Products -->
+    {% if featured_products %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Featured Products</h5>
+                    <a href="{% url 'products:product_list' %}" class="text-primary">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="row g-3">
+                    {% for product in featured_products %}
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="card product-card h-100">
+                                <a href="{{ product.get_absolute_url }}" class="text-decoration-none">
+                                    {% if product.image %}
+                                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                                    {% else %}
+                                        <img src="https://via.placeholder.com/200x200" class="card-img-top" alt="Placeholder">
+                                    {% endif %}
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ product.name|truncatechars:50 }}</h6>
+                                        
+                                        <!-- Rating -->
+                                        {% with stars=product.rating|rating_stars %}
+                                            <div class="rating-stars mb-2">
+                                                {% for i in stars.full|ljust:stars.full %}
+                                                    <i class="fas fa-star filled"></i>
+                                                {% endfor %}
+                                                {% if stars.half %}
+                                                    <i class="fas fa-star-half-alt half"></i>
+                                                {% endif %}
+                                                {% for i in stars.empty|ljust:stars.empty %}
+                                                    <i class="far fa-star"></i>
+                                                {% endfor %}
+                                                <span class="rating-count">({{ product.total_reviews }})</span>
+                                            </div>
+                                        {% endwith %}
+                                        
+                                        <!-- Price -->
+                                        <div class="product-price">
+                                            ₹{{ product.get_display_price|floatformat:0 }}
+                                            {% if product.discounted_price %}
+                                                <span class="product-original-price">₹{{ product.price|floatformat:0 }}</span>
+                                                <span class="product-discount">{{ product.get_discount_percentage }}% off</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Latest Products -->
+    {% if latest_products %}
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Latest Products</h5>
+                    <a href="{% url 'products:product_list' %}" class="text-primary">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="row g-3">
+                    {% for product in latest_products %}
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="card product-card h-100">
+                                <a href="{{ product.get_absolute_url }}" class="text-decoration-none">
+                                    {% if product.image %}
+                                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                                    {% else %}
+                                        <img src="https://via.placeholder.com/200x200" class="card-img-top" alt="Placeholder">
+                                    {% endif %}
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ product.name|truncatechars:50 }}</h6>
+                                        
+                                        <!-- Rating -->
+                                        {% with stars=product.rating|rating_stars %}
+                                            <div class="rating-stars mb-2">
+                                                {% for i in stars.full|ljust:stars.full %}
+                                                    <i class="fas fa-star filled"></i>
+                                                {% endfor %}
+                                                {% if stars.half %}
+                                                    <i class="fas fa-star-half-alt half"></i>
+                                                {% endif %}
+                                                {% for i in stars.empty|ljust:stars.empty %}
+                                                    <i class="far fa-star"></i>
+                                                {% endfor %}
+                                                <span class="rating-count">({{ product.total_reviews }})</span>
+                                            </div>
+                                        {% endwith %}
+                                        
+                                        <!-- Price -->
+                                        <div class="product-price">
+                                            ₹{{ product.get_display_price|floatformat:0 }}
+                                            {% if product.discounted_price %}
+                                                <span class="product-original-price">₹{{ product.price|floatformat:0 }}</span>
+                                                <span class="product-discount">{{ product.get_discount_percentage }}% off</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .category-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .category-card .card-img-top {
+        padding: 1rem;
+        height: 100px;
+        object-fit: contain;
+    }
+</style>
+{% endblock %}

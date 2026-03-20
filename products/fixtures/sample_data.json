@@ -1,0 +1,132 @@
+[
+  {
+    "model": "products.category",
+    "pk": 1,
+    "fields": {
+      "name": "Electronics",
+      "slug": "electronics",
+      "description": "Latest electronics and gadgets",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 2,
+    "fields": {
+      "name": "Fashion",
+      "slug": "fashion",
+      "description": "Trendy clothing and accessories",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 3,
+    "fields": {
+      "name": "Home & Furniture",
+      "slug": "home-furniture",
+      "description": "Furniture and home decor",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 4,
+    "fields": {
+      "name": "Books",
+      "slug": "books",
+      "description": "Books of all genres",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Smartphone X Pro",
+      "slug": "smartphone-x-pro",
+      "description": "Latest smartphone with advanced features, 6.5-inch display, 128GB storage, 8GB RAM",
+      "price": "49999.00",
+      "discounted_price": "44999.00",
+      "image": "products/smartphone.jpg",
+      "stock": 50,
+      "rating": "4.5",
+      "total_reviews": 128,
+      "is_featured": true,
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Wireless Headphones",
+      "slug": "wireless-headphones",
+      "description": "Premium wireless headphones with noise cancellation, 30-hour battery life",
+      "price": "2999.00",
+      "discounted_price": "2499.00",
+      "image": "products/headphones.jpg",
+      "stock": 100,
+      "rating": "4.3",
+      "total_reviews": 85,
+      "is_featured": true,
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 3,
+    "fields": {
+      "category": 2,
+      "name": "Men's Casual Shirt",
+      "slug": "mens-casual-shirt",
+      "description": "Premium cotton casual shirt for men, available in multiple colors",
+      "price": "1299.00",
+      "discounted_price": "999.00",
+      "image": "products/shirt.jpg",
+      "stock": 75,
+      "rating": "4.1",
+      "total_reviews": 42,
+      "is_featured": true,
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 4,
+    "fields": {
+      "category": 3,
+      "name": "Wooden Study Table",
+      "slug": "wooden-study-table",
+      "description": "Solid wood study table with drawer, perfect for home office",
+      "price": "7999.00",
+      "discounted_price": "6999.00",
+      "image": "products/table.jpg",
+      "stock": 20,
+      "rating": "4.6",
+      "total_reviews": 31,
+      "is_featured": true,
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 5,
+    "fields": {
+      "category": 4,
+      "name": "The Great Novel",
+      "slug": "great-novel",
+      "description": "Bestselling novel by renowned author",
+      "price": "599.00",
+      "discounted_price": "499.00",
+      "image": "products/book.jpg",
+      "stock": 200,
+      "rating": "4.8",
+      "total_reviews": 256,
+      "is_featured": true,
+      "is_active": true
+    }
+  }
+]

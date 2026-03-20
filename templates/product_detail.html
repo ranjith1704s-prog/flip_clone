@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load product_extras %}
+
+{% block title %}{{ product.name }} - Flipkart Clone{% endblock %}
+{% csrf_token %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'products:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'products:category_products' product.category.slug %}">{{ product.category.name }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ product.name|truncatechars:50 }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Product Images -->
+        <div class="col-md-5 mb-4">
+            <div class="product-detail">
+                <img src="{{ product.image.url }}" class="product-detail-image" id="mainProductImage" alt="{{ product.name }}">
+                
+                {% if product.image_2 or product.image_3 %}
+                    <div class="product-thumbnails">
+                        <img src="{{ product.image.url }}" class="product-thumbnail active" alt="Thumbnail 1">
+                        {% if product.image_2 %}
+                            <img src="{{ product.image_2.url }}" class="product-thumbnail" alt="Thumbnail 2">
+                        {% endif %}
+                        {% if product.image_3 %}
+                            <img src="{{ product.image_3.url }}" class="product-thumbnail" alt="Thumbnail 3">
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-7">
+            <div class="product-detail">
+                <h4 class="mb-2">{{ product.name }}</h4>
+                
+                <!-- Rating -->
+                <div class="mb-3">
+                    {% with stars=product.rating|rating_stars %}
+                        <span class="rating-stars">
+                            {% for i in stars.full|ljust:stars.full %}
+                                <i class="fas fa-star filled"></i>
+                            {% endfor %}
+                            {% if stars.half %}
+                                <i class="fas fa-star-half-alt half"></i>
+                            {% endif %}
+                            {% for i in stars.empty|ljust:stars.empty %}
+                                <i class="far fa-star"></i>
+                            {% endfor %}
+                        </span>
+                        <span class="rating-count">{{ product.rating }} ({{ product.total_reviews }} ratings)</span>
+                    {% endwith %}
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                    <span class="product-detail-price">₹{{ product.get_display_price|floatformat:0 }}</span>
+                    {% if product.discounted_price %}
+                        <span class="product-detail-original-price">₹{{ product.price|floatformat:0 }}</span>
+                        <span class="product-detail-discount">{{ product.get_discount_percentage }}% off</span>
+                    {% endif %}
+                </div>
+
+                <!-- Available offers -->
+                <div class="mb-3">
+                    <h6>Available offers</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-tag text-success"></i> Bank Offer 10% off on XYZ Bank Cards</li>
+                        <li><i class="fas fa-tag text-success"></i> Special Price Get extra 5% off (price inclusive of discount)</li>
+                        <li><i class="fas fa-tag text-success"></i> Partner Offer Sign up for Flipkart Pay Later and get ₹500* off</li>
+                    </ul>
+                </div>
+
+                <!-- Stock status -->
+                <div class="mb-3">
+                    {% if product.stock > 0 %}
+                        <span class="badge bg-success">In Stock</span>
+                        <small class="text-muted ms-2">{{ product.stock }} units available</small>
+                    {% else %}
+                        <span class="badge bg-danger">Out of Stock</span>
+                    {% endif %}
+                </div>
+
+                <!-- Quantity -->
+                {% if product.stock > 0 %}
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Quantity:</label>
+                        <div class="quantity-selector" style="width: 120px;">
+                            <button type="button" class="decrease-qty" {% if product.stock < 1 %}disabled{% endif %}>-</button>
+                            <input type="text" id="quantity" value="1" min="1" max="{{ product.stock }}" readonly>
+                            <button type="button" class="increase-qty" {% if product.stock < 1 %}disabled{% endif %}>+</button>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart and Buy Now buttons -->
+                    <div class="d-flex gap-2">
+                            <button class="btn btn-primary add-to-cart-btn" 
+                            data-product-id="{{ product.id }}"
+                            data-csrf="{{ csrf_token }}">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>                        <button class="btn btn-warning flex-fill">
+                            <i class="fas fa-bolt"></i> Buy Now
+                        </button>
+                    </div>
+                {% endif %}
+
+                <!-- Product Description -->
+                <div class="mt-4">
+                    <h6>Product Description</h6>
+                    <p class="text-muted">{{ product.description|linebreaks }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+        <div class="row mt-4">
+            <div class="col-12">
+                <h5 class="mb-3">Related Products</h5>
+                <div class="row g-3">
+                    {% for related in related_products %}
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="card product-card h-100">
+                                <a href="{{ related.get_absolute_url }}" class="text-decoration-none">
+                                    {% if related.image %}
+                                        <img src="{{ related.image.url }}" class="card-img-top" alt="{{ related.name }}">
+                                    {% endif %}
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ related.name|truncatechars:40 }}</h6>
+                                        <div class="product-price">
+                                            ₹{{ related.get_display_price|floatformat:0 }}
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
